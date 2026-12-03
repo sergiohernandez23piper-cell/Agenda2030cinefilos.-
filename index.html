@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ODS de cine</title>
+<style>
+:root{--bg:#f6f5f3;--fg:#1d2430;--card:#ffffff;--muted:#596270;--line:#d6d2cb;--ban:#aeaaaa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--fg:#eef0f3;--card:#1e232b;--muted:#a5adba;--line:#343b46;--ban:#5d5a5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--fg:#eef0f3;--card:#1e232b;--muted:#a5adba;--line:#343b46;--ban:#5d5a5a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",Verdana,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:940px;margin:0 auto;padding:16px}
+.banner{background:var(--ban);border-radius:6px;padding:14px 10px 18px;text-align:center;margin-bottom:18px}
+h1{margin:0;font-size:clamp(2.2rem,9vw,4.6rem);letter-spacing:.02em;line-height:1.05;color:#fff;-webkit-text-stroke:5px #2f4a6b;paint-order:stroke fill;text-shadow:3px 4px 6px rgba(0,0,0,.35);text-transform:uppercase}
+.sub{margin:8px 0 0;color:#fff;font-size:.95rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sq{aspect-ratio:1;border:2px solid #2f4a6b;border-radius:4px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit;text-align:center;color:#fff;background:var(--c);transition:transform .15s,box-shadow .15s}
+.sq.lt{color:#1b2230}
+.sq:hover,.sq:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 8px 16px rgba(0,0,0,.3);outline:3px solid var(--fg);outline-offset:2px}
+.sq b{font-size:clamp(1.3rem,4.5vw,2.2rem);line-height:1}
+.sq span{font-size:clamp(.6rem,1.9vw,.82rem);line-height:1.15;font-weight:bold;overflow-wrap:anywhere}
+.cam{display:flex;align-items:center;justify-content:center}
+.cam svg{width:80%;height:auto;fill:var(--fg)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--card);color:var(--fg);border-top:8px solid var(--c,#999);border-radius:18px 18px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;z-index:20;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.dr.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.top{max-width:900px;margin:0 auto 12px;display:flex;align-items:center;gap:8px}
+.chip{background:var(--c);color:#fff;border-radius:999px;padding:5px 14px;font-weight:bold;font-size:.95rem}
+.chip.lt{color:#1b2230}
+.top .sp{flex:1}
+.ib{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.ib:hover{background:var(--line)}
+.in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start}
+.poster{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(165deg,var(--c),#10131a);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.ph em{font-style:normal;font-size:2.2rem}
+.ph strong{font-size:1.25rem;line-height:1.2}
+.ph small{opacity:.85}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.up{display:inline-block;margin-top:10px;font-size:.8rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.up:hover{color:var(--fg)}
+.up input{display:none}
+.txt h2{margin:0 0 2px;font-size:1.7rem;line-height:1.15}
+.txt .ods{margin:0 0 14px;color:var(--muted);font-weight:bold}
+.txt h3{margin:16px 0 6px;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.txt p{margin:0;line-height:1.6;font-size:1.02rem}
+@media (max-width:640px){
+.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.in{grid-template-columns:1fr;gap:14px}
+.poster{width:150px;justify-self:center}
+.pc{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.dr,.ov,.sq{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner"><h1>ODS de cine</h1><p class="sub">Agenda 2030 · una película por cada Objetivo de Desarrollo Sostenible</p></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="film">
+  <div class="top">
+    <span class="chip" id="chip"></span><span class="sp"></span>
+    <button class="ib" id="prev" aria-label="Anterior">‹</button>
+    <button class="ib" id="next" aria-label="Siguiente">›</button>
+    <button class="ib" id="close" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="in">
+    <div class="pc">
+      <div class="poster"><div class="ph"><em>🎬</em><strong id="phT"></strong><small id="phO"></small></div><img id="img" alt=""></div>
+      <label class="up">📷 Cambiar póster<input type="file" id="file" accept="image/*"></label>
+    </div>
+    <div class="txt">
+      <h2 id="film"></h2>
+      <p class="ods" id="odsN"></p>
+      <h3>De qué trata</h3><p id="syn"></p>
+      <h3>¿Por qué se relaciona con este ODS?</h3><p id="why"></p>
+    </div>
+  </div>
+</aside>
+
+<script>
+const D=[
+["Fin de la pobreza","La herencia del señor Deeds","Un dueño amable y sencillo de una pizzería en un pueblo de New Hampshire que escribe poemas peculiares para sus vecinos. Su vida tranquila cambia cuando hereda una fortuna multimillonaria y una gran empresa de medios tras la muerte de su tío, Preston Blake.","La película enfrenta dos mundos: el de un hombre sencillo y el de quienes solo piensan en el dinero. Plantea qué hacer cuando se tiene mucho más de lo necesario mientras otras personas carecen de lo básico, y recuerda que la riqueza cobra sentido cuando se usa para ayudar a los demás. Por eso encaja con el ODS 1: habla del reparto de la riqueza y de la responsabilidad de acabar con la pobreza.","#ff0000"],
+["Hambre cero","El niño que domó el viento","Cuenta la historia real de William Kamkwamba, un chico de 13 años de una aldea de Malaui que, en medio de una sequía y una hambruna devastadoras en 2001, construye un molino de viento con chatarra y piezas de bicicleta para bombear agua y salvar a su familia y a su pueblo.","Muestra de forma muy directa lo que significa pasar hambre cuando las cosechas fallan. William demuestra que la educación y la innovación local pueden garantizar el agua y los alimentos de una comunidad. Encaja con el ODS 2 porque trata de la seguridad alimentaria y de la agricultura sostenible como camino para acabar con el hambre.","#bf8f00"],
+["Salud y bienestar","El Padre","Cuenta la historia de Anthony, un hombre mayor con demencia que se niega a aceptar ayuda mientras su percepción del tiempo, el espacio y sus seres queridos se vuelve cada vez más confusa.","Retrata de cerca cómo vive una enfermedad neurodegenerativa tanto quien la padece como su familia. Invita a reflexionar sobre el cuidado de las personas mayores, la salud mental y la importancia de los apoyos y los servicios sanitarios. Se relaciona con el ODS 3 porque busca garantizar una vida sana y promover el bienestar en todas las edades.","#548235"],
+["Educación de calidad","Unidos para triunfar","Un profesor de un pequeño pueblo de Carolina del Norte que se muda a una escuela pública de Harlem, en Nueva York, para dar clase a un grupo de alumnos difíciles y ya etiquetados por el sistema.","Muestra el poder de un docente que confía en alumnos a los que el sistema ya había dado por perdidos. Defiende que todos los niños y niñas merecen una educación de calidad, sin etiquetas y con las mismas oportunidades. Encaja con el ODS 4 porque trata de una educación inclusiva y equitativa para todos.","#c00000"],
+["Igualdad de género","Hidden Figures","Narra cómo tres científicas afroamericanas de la NASA impulsaron misiones clave de la carrera espacial en los años 60 mientras enfrentaban segregación racial y machismo.","Katherine, Dorothy y Mary demuestran su talento en un entorno que las discriminaba por ser mujeres y afroamericanas. Visibiliza el papel de las mujeres en la ciencia y la tecnología y la lucha por tener las mismas oportunidades. Se relaciona con el ODS 5 porque defiende la igualdad entre mujeres y hombres y el empoderamiento de todas las mujeres.","#c55a11"],
+["Agua limpia y saneamiento","Erin Brockovich","Basada en la historia real de una madre soltera que destapa una grave contaminación del agua en Hinkley, California, y logra una indemnización histórica de 333 millones de dólares contra la compañía eléctrica PG&E.","Erin descubre que el agua que bebían los vecinos estaba contaminada y que eso enfermaba a familias enteras. La película enseña que el agua limpia es un derecho y que las empresas deben responder por contaminarla. Encaja con el ODS 6, que busca garantizar agua segura y su gestión sostenible para todos.","#00f0e8"],
+["Energía asequible y no contaminante","La tierra prometida (2012)","Dos vendedores de una compañía de gas natural llegan a un pequeño pueblo rural golpeado por la crisis económica para comprar los derechos de perforación mediante fracturación hidráulica.","La energía que consumimos tiene un coste económico, social y ambiental para quienes viven donde se extrae. La película abre el debate entre el beneficio inmediato de una fuente de energía y sus riesgos para el entorno y el futuro del pueblo. Se relaciona con el ODS 7 porque invita a pensar cómo lograr una energía asequible, pero también segura y sostenible.","#ffd966"],
+["Trabajo decente y crecimiento económico","Norma Rae","Sigue a una trabajadora de una fábrica textil en el sur de Estados Unidos que decide luchar para crear un sindicato y defender los derechos de sus compañeros.","Norma Rae se enfrenta a jornadas duras, malas condiciones y miedo a perder el empleo para exigir un trabajo digno. Muestra la importancia de los derechos laborales y de la organización colectiva. Encaja con el ODS 8, que promueve el trabajo decente para todas las personas y condiciones laborales seguras y justas.","#953130"],
+["Industria, innovación e infraestructura","La red social","Cuenta cómo Mark Zuckerberg creó Facebook en 2003 siendo estudiante de Harvard y las batallas legales y personales que surgieron a raíz de su éxito.","Una idea nacida en una habitación universitaria acaba conectando a millones de personas y creando una industria digital global. La película muestra el poder de la innovación y la tecnología, pero también sus dilemas éticos. Se relaciona con el ODS 9 porque trata de innovación, infraestructuras digitales y de cómo construir industrias responsables.","#ff6f1b"],
+["Reducción de las desigualdades","Parásitos","Sigue a una familia de bajos recursos que se infiltra poco a poco y mediante engaños en la vida y el hogar de la adinerada familia Park.","Con humor y tensión, la película contrasta dos realidades: un sótano húmedo y una mansión luminosa, separadas por una enorme brecha económica y social. Muestra cómo la desigualdad condiciona las oportunidades y las relaciones entre las personas. Encaja con el ODS 10, que busca reducir las diferencias dentro de los países y entre ellos.","#a73064"],
+["Ciudades y comunidades sostenibles","Wall-E","Sigue a un pequeño robot compactador de basura que, tras 700 años limpiando una Tierra abandonada y cubierta de residuos, descubre una planta y se embarca en un viaje espacial junto a una robot exploradora llamada EVA para decidir el futuro de la humanidad.","Presenta el futuro de un planeta convertido en un vertedero por el consumo y la mala gestión de los residuos, y de una humanidad que ya no puede vivir en él. Nos recuerda la importancia de cuidar nuestras ciudades y entornos. Se relaciona con el ODS 11 porque promueve ciudades más sostenibles, con buena gestión de residuos y calidad de vida.","#f4b183"],
+["Producción y consumo responsables","El verdadero costo","Esta es una historia sobre ropa. Se trata de la ropa que usamos, la gente que la hace, y el impacto que la industria está teniendo en nuestro mundo. El precio de la ropa ha ido disminuyendo durante décadas, mientras que los costos humanos y ambientales han crecido dramáticamente. The True Cost es una película documental rompedora que cierra el telón de la historia no contada y nos pide que consideremos, ¿quién paga realmente el precio de nuestra ropa?","El documental revela lo que hay detrás de la moda rápida: explotación laboral, contaminación y residuos. Nos invita a cuestionar lo que compramos y a pensar en quién y cómo lo ha producido. Encaja de lleno con el ODS 12, que busca modelos de producción y consumo más responsables y sostenibles.","#c68f43"],
+["Acción por el clima","Antes de que sea tarde","Muestra cómo el cambio climático está transformando el planeta y qué medidas urgentes se pueden tomar para frenarlo.","Este documental recorre lugares donde ya se notan los efectos del calentamiento global y habla con científicos y líderes para explicar qué podemos hacer. Su mensaje es que aún hay margen para actuar, pero hay que hacerlo ya. Se relaciona directamente con el ODS 13, que pide medidas urgentes contra el cambio climático y sus efectos.","#548235"],
+["Vida submarina","Buscando a Nemo","Marlin, un pez payaso sobreprotector de la Gran Barrera de Coral que cruza el océano junto a Dory para rescatar a su único hijo, Nemo, capturado por un buceador y llevado a la pecera de un dentista en Sídney.","El viaje de Marlin y Dory nos enseña la riqueza de los océanos y de sus arrecifes de coral, y también cómo la actividad humana, como la captura de peces para acuarios, afecta a sus habitantes. Se relaciona con el ODS 14 porque nos invita a conservar y usar de forma sostenible los mares y la vida marina.","#9dc3e6"],
+["Vida de ecosistemas terrestres","El Lorax","Basada en el cuento del Dr. Seuss, sigue a Ted, un chico que busca un árbol de verdad en una ciudad completamente artificial y descubre la historia del Once-ler, que taló todos los árboles Truffula hasta arrasar el bosque, y del Lorax, que hablaba en nombre de los árboles.","La película muestra qué pasa cuando se explota un bosque sin pensar en las consecuencias: desaparecen los árboles, los animales y el aire limpio. Defiende que hay que proteger la naturaleza antes de que sea tarde. Encaja con el ODS 15, que busca proteger los bosques y los ecosistemas terrestres y frenar la pérdida de biodiversidad.","#92d050"],
+["Paz, justicia e instituciones sólidas","Mandela","Retrato de la vida de Nelson Mandela: su lucha contra el apartheid en Sudáfrica, sus 27 años de cárcel y su camino hacia la presidencia del país y la reconciliación.","Mandela pasó de ser un preso político a convertirse en presidente apostando por el perdón y no por la venganza. Su historia habla de justicia, derechos humanos e instituciones que protejan a todas las personas por igual. Se relaciona con el ODS 16 porque promueve sociedades pacíficas, justas e inclusivas.","#44688f"],
+["Alianzas para lograr los objetivos","Los juegos del hambre","En el país de Panem, el Capitolio obliga cada año a un chico y una chica de cada distrito a luchar a muerte en un espectáculo televisado. Katniss Everdeen se ofrece voluntaria para salvar a su hermana y, junto a Peeta, desafía el sistema.","Aunque el juego fomenta la competencia, el cambio llega cuando las personas y los distritos se apoyan entre sí: Katniss y Peeta, Rue, los aliados y más tarde los rebeldes. La película muestra que los grandes retos solo se superan trabajando juntos. Encaja con el ODS 17, que defiende las alianzas y la cooperación como la herramienta para cumplir todos los objetivos.","#2f3e52"]
+];
+const LT=[6,7,11,14,15]; // colores claros: texto oscuro
+const $=id=>document.getElementById(id);
+const EXT=["jpg","jpeg","png","webp"];
+let cur=-1,saved={};
+try{saved=JSON.parse(localStorage.getItem("odscine-posters")||"{}")}catch(e){}
+
+const grid=$("grid");
+D.forEach((d,i)=>{
+  const n=i+1,b=document.createElement("button");
+  b.className="sq"+(LT.includes(n)?" lt":"");
+  b.style.setProperty("--c",d[4]);
+  b.innerHTML="<b>"+n+"</b><span>"+d[0]+"</span>";
+  b.setAttribute("aria-label","ODS "+n+": "+d[0]+". Película: "+d[1]);
+  b.onclick=()=>show(i);
+  grid.appendChild(b);
+});
+const cam=document.createElement("div");
+cam.className="cam";
+cam.innerHTML='<svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="28" cy="20" r="17"/><circle cx="62" cy="18" r="15"/><rect x="8" y="38" width="62" height="30" rx="5"/><path d="M72 46l22-10v34L72 60z"/><rect x="30" y="68" width="14" height="8"/></svg>';
+grid.appendChild(cam);
+
+function show(i){
+  cur=i;const d=D[i],n=i+1,dr=$("dr");
+  dr.style.setProperty("--c",d[4]);
+  const chip=$("chip");chip.textContent="ODS "+n;chip.className="chip"+(LT.includes(n)?" lt":"");
+  chip.style.setProperty("--c",d[4]);
+  $("film").textContent=d[1];
+  $("odsN").textContent="ODS "+n+" · "+d[0];
+  $("syn").textContent=d[2];$("why").textContent=d[3];
+  $("phT").textContent=d[1];$("phO").textContent="ODS "+n;
+  const img=$("img");img.style.display="none";img.alt="Póster de "+d[1];
+  img.onload=()=>{img.style.display="block"};
+  if(saved[n]){img.onerror=null;img.src=saved[n]}
+  else{
+    let k=0;
+    const next=()=>{
+      if(k>=EXT.length){img.onerror=null;img.style.display="none";return}
+      img.src="posters/"+n+"."+EXT[k++];
+    };
+    img.onerror=next;next();
+  }
+  dr.scrollTop=0;
+  dr.classList.add("on");$("ov").classList.add("on");
+  $("close").focus({preventScroll:true});
+}
+function hide(){$("dr").classList.remove("on");$("ov").classList.remove("on");cur=-1}
+$("close").onclick=hide;$("ov").onclick=hide;
+$("prev").onclick=()=>show((cur+16)%17);
+$("next").onclick=()=>show((cur+1)%17);
+document.addEventListener("keydown",e=>{
+  if(cur<0)return;
+  if(e.key==="Escape")hide();
+  if(e.key==="ArrowLeft")$("prev").click();
+  if(e.key==="ArrowRight")$("next").click();
+});
+$("file").onchange=e=>{
+  const f=e.target.files[0];if(!f||cur<0)return;
+  const n=cur+1,r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const s=Math.min(1,600/im.height),c=document.createElement("canvas");
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const u=c.toDataURL("image/jpeg",.82);
+      saved[n]=u;
+      try{localStorage.setItem("odscine-posters",JSON.stringify(saved))}catch(err){}
+      $("img").src=u;
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);e.target.value="";
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+CARPETA DE POSTERS
+==================
+Mete aqui las imagenes de las peliculas, una por cada ODS, con estos nombres:
+
+  1.jpg   -> ODS 1  La herencia del senor Deeds
+  2.jpg   -> ODS 2  El nino que domo el viento
+  3.jpg   -> ODS 3  El Padre
+  4.jpg   -> ODS 4  Unidos para triunfar
+  5.jpg   -> ODS 5  Hidden Figures
+  6.jpg   -> ODS 6  Erin Brockovich
+  7.jpg   -> ODS 7  La tierra prometida
+  8.jpg   -> ODS 8  Norma Rae
+  9.jpg   -> ODS 9  La red social
+  10.jpg  -> ODS 10 Parasitos
+  11.jpg  -> ODS 11 Wall-E
+  12.jpg  -> ODS 12 El verdadero costo
+  13.jpg  -> ODS 13 Antes de que sea tarde
+  14.jpg  -> ODS 14 Buscando a Nemo
+  15.jpg  -> ODS 15 El Lorax
+  16.jpg  -> ODS 16 Mandela
+  17.jpg  -> ODS 17 Los juegos del hambre
+
+Tambien valen .png, .jpeg y .webp (por ejemplo 5.png).
+Si falta alguna imagen, la pagina muestra un poster provisional de color.
+Este archivo puede quedarse aqui: sirve para que GitHub conserve la carpeta.
